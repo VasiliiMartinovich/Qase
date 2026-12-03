@@ -11,7 +11,7 @@ public class UiBaseTest
     protected IWebDriver? Driver;
 
     [SetUp]
-    public void SetUp()
+    public void SetUpDriver()
     {
         var browser = Enum.Parse<BrowserType>(
             TestSettings.Browser,
@@ -30,7 +30,7 @@ public class UiBaseTest
     }
 
     [TearDown]
-    public void TearDown()
+    public void CloseDriver()
     {
         DriverManager.QuitDriver();
         Driver?.Dispose();

@@ -5,6 +5,7 @@ namespace Qase.Framework.Core.Pages.Projects;
 public class ProjectPage : LoadablePage
 {
     private static readonly By ProjectHeader = By.CssSelector("h1.ByXYSI");
+    private static readonly By CreateCaseBtn = By.LinkText("Create new case");
 
     public ProjectPage() : base(ProjectHeader)
     {
@@ -20,10 +21,22 @@ public class ProjectPage : LoadablePage
             return currentPath.Equals(expectedPath, StringComparison.OrdinalIgnoreCase);
         });
     }
+    
+    public string GetProjectCode()
+    {
+        var currentUrl = Driver.Url;
+        return new Uri(currentUrl).Segments.Last().TrimEnd('/');
+    }
 
     public bool IsProjectHeaderCorrect(string projectCode)
     {
         var header = FindVisibleElement(ProjectHeader);
         return header.Text.Contains(projectCode);
+    }
+
+    public CreateCasePage ClickCreateCaseBtn()
+    {
+        Click(CreateCaseBtn);
+        return new CreateCasePage();
     }
 }

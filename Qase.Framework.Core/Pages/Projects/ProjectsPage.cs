@@ -11,8 +11,14 @@ public class ProjectsPage : LoadablePage
     private static readonly By AddFilterBtn = By.XPath("//span[normalize-space()='Add filter']");
     private static readonly By ListViewBtn = By.CssSelector("[data-icon='list']");
     private static readonly By CellViewBtn = By.CssSelector("[data-icon='table-cells']");
-    private static readonly By MoreOptionsButton = By.XPath("//svg[@data-icon='ellipsis-vertical']/ancestor::button");
-    private static  By ProjectLink(string projectCode) => By.CssSelector($"a[href='/project/{projectCode}']");
+    private static readonly By MoreOptionsBtn = By.XPath("//svg[@data-icon='ellipsis-vertical']/ancestor::button");
+    private static readonly By RemoveBtn = By.CssSelector("[data-testid='remove']");
+    private static By ProjectRow(string projectCode) => By.XPath($"//tr[.//a[@href='/project/{projectCode}']]");
+
+    private static By ProjectMenuButton(string projectCode) => By.XPath(
+            $"//tr[.//a[@href='/project/{projectCode}']]//button[@aria-label='Open action menu']");
+    private static By ProjectLink(string projectName) =>
+        By.XPath($"//a[normalize-space()='{projectName}']");
     
     public ProjectsPage() : base(ProjectsHeader)
     {
@@ -23,16 +29,31 @@ public class ProjectsPage : LoadablePage
         return Driver.FindElement(ProjectsHeader).Displayed;
     }
     
+    public NavigationMenu NavigationMenu => new NavigationMenu();
+    
     public CreateProjectForm ClickCreateNewProjectBtn()
     {
         Click(CreateNewProjectBtn);
         return new CreateProjectForm();
     }
     
-    public bool IsProjectDisplayed(string projectCode, string projectName)
+    public bool IsProjectDisplayed(string projectName)
     {
-        var projectLink = FindVisibleElement(ProjectLink(projectCode));
-        return projectLink.Text == projectName;
+        var projectLink = FindVisibleElement(ProjectLink(projectName));
+        return projectLink.Displayed;
+    }
+    
+    public DeleteProjectDialog ClickRemoveProject(string projectCode)
+    {
+        Click(ProjectMenuButton(projectCode));
+        Click(RemoveBtn);
+
+        return new DeleteProjectDialog();
+    }
+
+    public bool WaitUntilProjectIsRemoved(string projectCode)
+    {
+        return Wait.Until(driver => driver.FindElements(ProjectRow(projectCode)).Count == 0);
     }
     
 }

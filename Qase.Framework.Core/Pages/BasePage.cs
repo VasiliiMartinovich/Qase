@@ -67,4 +67,16 @@ public class BasePage
         element.Clear();
         element.SendKeys(text);
     }
+    
+    protected void SelectDropdownOption(By dropdownLocator, string option)
+    {
+        Click(dropdownLocator);
+
+        var optionLocator = By.XPath(
+            $"//*[@role='option' and normalize-space()='{option}']" +
+            $" | //li[normalize-space()='{option}']"
+        );
+
+        Click(optionLocator);
+    }
 }
