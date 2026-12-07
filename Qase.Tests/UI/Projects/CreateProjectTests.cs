@@ -1,5 +1,4 @@
-﻿
-using NUnit.Framework;
+﻿using NUnit.Framework;
 using Qase.Framework.Core.Pages;
 using Qase.Framework.Core.Pages.Authentication;
 using Qase.Tests.Configuration;

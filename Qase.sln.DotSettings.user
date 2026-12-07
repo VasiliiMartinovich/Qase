@@ -5,11 +5,13 @@
     &lt;TestAncestor&gt;&#xD;
       &lt;TestId&gt;NUnit3x::205D8A6D-F0FF-4153-98EA-11A7AC31DE5D::net10.0::Qase.Tests.ResetPasswordTests.SuccessLogin&lt;/TestId&gt;&#xD;
       &lt;TestId&gt;NUnit3x::205D8A6D-F0FF-4153-98EA-11A7AC31DE5D::net10.0::Qase.Tests.UI.Projects.CreateProjectTests.CreateProject&lt;/TestId&gt;&#xD;
+      &lt;TestId&gt;NUnit3x::205D8A6D-F0FF-4153-98EA-11A7AC31DE5D::net10.0::Qase.Tests.UI.TestCases.CreateTestCaseTests.CreateTestCase&lt;/TestId&gt;&#xD;
     &lt;/TestAncestor&gt;&#xD;
     &lt;ProjectFile&gt;205D8A6D-F0FF-4153-98EA-11A7AC31DE5D/d:UI/d:Authentication/f:ResetPasswordTests.cs&lt;/ProjectFile&gt;&#xD;
     &lt;ProjectFile&gt;205D8A6D-F0FF-4153-98EA-11A7AC31DE5D/d:UI/d:Projects/f:ProjectsPageTests.cs&lt;/ProjectFile&gt;&#xD;
     &lt;ProjectFile&gt;205D8A6D-F0FF-4153-98EA-11A7AC31DE5D/d:UI/d:Projects/f:CreateProjectTests.cs&lt;/ProjectFile&gt;&#xD;
     &lt;ProjectFile&gt;205D8A6D-F0FF-4153-98EA-11A7AC31DE5D/d:UI/d:Authentication/f:LogoutTests.cs&lt;/ProjectFile&gt;&#xD;
     &lt;ProjectFile&gt;205D8A6D-F0FF-4153-98EA-11A7AC31DE5D/d:UI/d:Projects/f:DeleteProjectTests.cs&lt;/ProjectFile&gt;&#xD;
+    &lt;ProjectFile&gt;205D8A6D-F0FF-4153-98EA-11A7AC31DE5D/d:UI/d:TestCases/f:CreateTestCaseTests.cs&lt;/ProjectFile&gt;&#xD;
   &lt;/Or&gt;&#xD;
 &lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>

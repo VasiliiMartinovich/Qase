@@ -53,32 +53,24 @@ public class DeleteProjectTests : UiBaseTest
         // Arrange
         var (projectsPage, projectName, projectCode) = CreateTestProject();
 
-        Assert.That(
-            projectsPage.IsProjectDisplayed(projectName),
-            Is.True,
+        Assert.That(projectsPage.IsProjectDisplayed(projectName), Is.True,
             "Project should exist before deletion.");
 
         // Act
         var deleteDialog = projectsPage.ClickRemoveProject(projectCode);
 
         // Assert confirmation dialog
-        Assert.That(
-            deleteDialog.IsDisplayed(),
-            Is.True,
+        Assert.That(deleteDialog.IsDisplayed(), Is.True,
             "Delete confirmation dialog should be displayed.");
 
-        Assert.That(
-            deleteDialog.IsConfirmationMessageCorrect(projectName),
-            Is.True,
+        Assert.That(deleteDialog.IsConfirmationMessageCorrect(projectName), Is.True,
             "Confirmation message should contain the correct project name.");
 
         // Confirm deletion
         deleteDialog.ClickDeleteProject();
 
         // Assert project deletion
-        Assert.That(
-            projectsPage.WaitUntilProjectIsRemoved(projectCode),
-            Is.True,
+        Assert.That(projectsPage.WaitUntilProjectIsRemoved(projectCode), Is.True,
             "Deleted project should disappear from the Projects list.");
     }
 

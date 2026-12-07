@@ -1,7 +1,6 @@
 ﻿using NUnit.Framework;
 using Qase.Framework.Core.Pages;
 using Qase.Framework.Core.Pages.Authentication;
-using Qase.Framework.Core.Pages.Projects;
 using Qase.Tests.Configuration;
 using Qase.Tests.Infrastructure;
 

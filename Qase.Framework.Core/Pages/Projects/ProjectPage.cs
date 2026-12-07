@@ -6,6 +6,7 @@ public class ProjectPage : LoadablePage
 {
     private static readonly By ProjectHeader = By.CssSelector("h1.ByXYSI");
     private static readonly By CreateCaseBtn = By.LinkText("Create new case");
+    private static By TestCaseTitle(string title) => By.XPath($"//span[normalize-space()='{title}']");
 
     public ProjectPage() : base(ProjectHeader)
     {
@@ -38,5 +39,12 @@ public class ProjectPage : LoadablePage
     {
         Click(CreateCaseBtn);
         return new CreateCasePage();
+    }
+    
+    public bool IsTestCaseDisplayed(string title)
+    {
+        return Wait.Until(driver =>
+            driver.FindElements(TestCaseTitle(title))
+                .Any(element => element.Displayed));
     }
 }
